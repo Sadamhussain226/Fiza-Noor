@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE — Luxury Fashion</title>
+  <meta name="description" content="LUMIÈRE — Premium women's fashion. Discover curated dresses for every occasion." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Cormorant Garamond + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toast" class="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="nav-inner">
+      <!-- Logo always visible -->
+      <a href="#home" class="nav-logo" aria-label="LUMIÈRE — Home">LUMIÈRE</a>
+
+      <!-- Desktop nav links (hidden on mobile, shown via CSS) -->
+      <nav class="nav-links" id="navMenu" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" aria-current="page">Home</a>
+        <a href="#products" class="nav-link">Collection</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Right-side actions -->
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="searchToggle" aria-label="Toggle search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <button class="nav-action-btn" id="authBtn" aria-label="Account">
+          <i class="fas fa-user" aria-hidden="true"></i>
+        </button>
+        <button class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping cart" aria-haspopup="true">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+          <span class="cart-badge" id="cartBadge" aria-label="0 items in cart">0</span>
+        </button>
+        <!-- Hamburger: only visible on mobile, placed last so it sits far right -->
+        <button class="nav-hamburger" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar" role="search" aria-label="Product search" hidden>
+      <div class="search-inner">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search dresses…" autocomplete="off" aria-autocomplete="list" />
+        <button class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home" aria-label="Hero — New Collection">
+    <div class="hero-bg">
+      <img src="https://img.freepik.com/free-photo/portrait-young-stylish-girl-model-casual-summer-clothes-brown-hat-with-natural-makeup-glasses-isolated_158538-8561.jpg?semt=ais_incoming&w=740&q=80" alt="Elegant woman in luxury dress" class="hero-img" loading="eager" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Spring / Summer 2026</p>
+      <h1 class="hero-title">Dress the Way<br /><em>You Feel</em></h1>
+      <p class="hero-subtitle">Curated luxury fashion for the modern woman. Timeless silhouettes, refined details.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-primary" aria-label="Shop the new collection">Shop Collection</a>
+        <a href="#about" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE STRIP ===== -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>New Arrivals</span><span aria-hidden="true">✦</span>
+      <span>Free Shipping Over $200</span><span aria-hidden="true">✦</span>
+      <span>Spring Collection 2026</span><span aria-hidden="true">✦</span>
+      <span>Exclusive Designs</span><span aria-hidden="true">✦</span>
+      <span>New Arrivals</span><span aria-hidden="true">✦</span>
+      <span>Free Shipping Over $200</span><span aria-hidden="true">✦</span>
+      <span>Spring Collection 2026</span><span aria-hidden="true">✦</span>
+      <span>Exclusive Designs</span><span aria-hidden="true">✦</span>
+      <span>New Arrivals</span><span aria-hidden="true">✦</span>
+      <span>Free Shipping Over $200</span><span aria-hidden="true">✦</span>
+      <span>Spring Collection 2026</span><span aria-hidden="true">✦</span>
+      <span>Exclusive Designs</span><span aria-hidden="true">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== FILTER BAR ===== -->
+  <section class="filter-section" id="products" aria-label="Product filter">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">The Collection</p>
+        <h2 class="section-title">Curated Pieces</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter products by category">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="evening" aria-pressed="false">Evening</button>
+        <button class="filter-btn" data-filter="casual" aria-pressed="false">Casual</button>
+        <button class="filter-btn" data-filter="summer" aria-pressed="false">Summer</button>
+        <button class="filter-btn" data-filter="formal" aria-pressed="false">Formal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS GRID ===== -->
+  <main class="products-section" id="productsGrid" aria-label="Product listings">
+    <div class="container">
+      <div class="products-grid" id="productContainer" role="list" aria-label="Available dresses">
+        <!-- Populated by JS -->
+      </div>
+      <div id="noResults" class="no-results" hidden aria-live="polite">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <p>No dresses found. Try a different search or filter.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="about" aria-label="About LUMIÈRE">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&auto=format&fit=crop&q=80" alt="Fashion atelier with elegant dresses on display" class="about-img" loading="lazy" />
+        <div class="about-img-accent" aria-hidden="true"></div>
+      </div>
+      <div class="about-content">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">Crafted with<br /><em>Intention</em></h2>
+        <p class="about-text">LUMIÈRE was born from a desire to dress women in garments that honour both the body and the spirit. Each piece is thoughtfully designed, ethically produced, and built to last beyond the season.</p>
+        <p class="about-text">We source only the finest fabrics — Italian silk, French lace, organic cotton — working with artisans who share our commitment to excellence.</p>
+        <div class="about-stats" role="list" aria-label="Company highlights">
+          <div class="stat" role="listitem">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Unique Designs</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-number">15k+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Years of Craft</span>
+          </div>
+        </div>
+        <a href="#products" class="btn btn-primary">Explore Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact" aria-label="Contact us">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">We'd Love to<br /><em>Hear From You</em></h2>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName" class="form-label">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="contactName" name="name" class="form-input" placeholder="Your name" required aria-required="true" autocomplete="name" />
+            <span class="field-error" id="contactNameError" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail" class="form-label">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+            <span class="field-error" id="contactEmailError" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contactMsg" class="form-label">Message <span aria-hidden="true">*</span></label>
+          <textarea id="contactMsg" name="message" class="form-input form-textarea" placeholder="How can we help you?" required aria-required="true" rows="5"></textarea>
+          <span class="field-error" id="contactMsgError" role="alert" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="contactSubmit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">LUMIÈRE</p>
+        <p class="footer-tagline">Dress the way you feel.</p>
+        <div class="footer-socials" role="list" aria-label="Social media links">
+          <a href="#" class="social-link" role="listitem" aria-label="Follow us on Facebook" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-link" role="listitem" aria-label="Follow us on Instagram" rel="noopener noreferrer">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-link" role="listitem" aria-label="Follow us on Twitter / X" rel="noopener noreferrer">
+            <i class="fab fa-twitter" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Quick links">
+        <p class="footer-heading">Quick Links</p>
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#products" class="footer-link">Collection</a>
+        <a href="#about" class="footer-link">About Us</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </nav>
+      <nav class="footer-links" aria-label="Customer service links">
+        <p class="footer-heading">Customer Care</p>
+        <a href="#" class="footer-link">Sizing Guide</a>
+        <a href="#" class="footer-link">Returns & Exchanges</a>
+        <a href="#" class="footer-link">Shipping Info</a>
+        <a href="#" class="footer-link">FAQs</a>
+      </nav>
+      <div class="footer-newsletter">
+        <p class="footer-heading">Newsletter</p>
+        <p class="footer-newsletter-text">Get early access to new arrivals and exclusive offers.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate aria-label="Newsletter signup">
+          <label for="newsletterEmail" class="sr-only">Email address for newsletter</label>
+          <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+          <button type="submit" class="btn btn-primary newsletter-btn" aria-label="Subscribe to newsletter">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fiza Noor — LUMIÈRE Fashion. All rights reserved.</p>
+      <p>Designed with ♥ for modern women.</p>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true" role="presentation"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Bag <span id="cartCount" aria-live="polite">(0)</span></h2>
+      <button class="cart-close" id="cartClose" aria-label="Close cart"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems" role="list" aria-label="Cart items">
+      <!-- Populated by JS -->
+    </div>
+    <div class="cart-empty" id="cartEmpty" aria-live="polite">
+      <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+      <p>Your bag is empty.</p>
+      <a href="#products" class="btn btn-primary" id="cartShopBtn">Shop Now</a>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal" aria-live="polite">$0.00</span>
+      </div>
+      <button class="btn btn-primary w-full" id="checkoutBtn" aria-label="Proceed to checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="authOverlay" aria-hidden="true" role="presentation"></div>
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
+    <button class="modal-close" id="authModalClose" aria-label="Close authentication modal"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <!-- Login Tab -->
+    <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+      <button class="auth-tab active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginPanel">Sign In</button>
+      <button class="auth-tab" id="signupTab" role="tab" aria-selected="false" aria-controls="signupPanel">Create Account</button>
+    </div>
+    <!-- Login Panel -->
+    <div id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+      <h2 id="authModalTitle" class="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle">Sign in to access your wishlist and orders.</p>
+      <form id="loginForm" novalidate aria-label="Login form">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+          <span class="field-error" id="loginEmailError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required aria-required="true" autocomplete="current-password" />
+            <button type="button" class="toggle-pw" aria-label="Toggle password visibility" data-target="loginPassword"><i class="fas fa-eye" aria-hidden="true"></i></button>
+          </div>
+          <span class="field-error" id="loginPasswordError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-error" id="loginError" role="alert" aria-live="assertive" hidden></div>
+        <button type="submit" class="btn btn-primary w-full" id="loginSubmit">Sign In</button>
+      </form>
+    </div>
+    <!-- Signup Panel -->
+    <div id="signupPanel" role="tabpanel" aria-labelledby="signupTab" hidden>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-subtitle">Join LUMIÈRE for exclusive access and early arrivals.</p>
+      <form id="signupForm" novalidate aria-label="Sign up form">
+        <div class="form-group">
+          <label for="signupName" class="form-label">Full Name</label>
+          <input type="text" id="signupName" class="form-input" placeholder="Your name" required aria-required="true" autocomplete="name" />
+          <span class="field-error" id="signupNameError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail" class="form-label">Email</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+          <span class="field-error" id="signupEmailError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword" class="form-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" class="form-input" placeholder="Min 6 characters" required aria-required="true" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" aria-label="Toggle password visibility" data-target="signupPassword"><i class="fas fa-eye" aria-hidden="true"></i></button>
+          </div>
+          <span class="field-error" id="signupPasswordError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-error" id="signupError" role="alert" aria-live="assertive" hidden></div>
+        <button type="submit" class="btn btn-primary w-full" id="signupSubmit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal-overlay" id="checkoutOverlay" aria-hidden="true" role="presentation"></div>
+  <div class="modal modal-lg" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <button class="modal-close" id="checkoutModalClose" aria-label="Close checkout modal"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <div id="checkoutFormWrap">
+      <h2 id="checkoutTitle" class="auth-title">Checkout</h2>
+      <p class="auth-subtitle">Complete your order details below.</p>
+      <form id="checkoutForm" novalidate aria-label="Checkout form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chkName" class="form-label">Full Name *</label>
+            <input type="text" id="chkName" class="form-input" required aria-required="true" autocomplete="name" placeholder="Jane Doe" />
+            <span class="field-error" id="chkNameError" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="chkEmail" class="form-label">Email *</label>
+            <input type="email" id="chkEmail" class="form-input" required aria-required="true" autocomplete="email" placeholder="your@email.com" />
+            <span class="field-error" id="chkEmailError" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chkPhone" class="form-label">Phone Number *</label>
+            <input type="tel" id="chkPhone" class="form-input" required aria-required="true" autocomplete="tel" placeholder="+1 234 567 8901" />
+            <span class="field-error" id="chkPhoneError" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="chkCity" class="form-label">City *</label>
+            <input type="text" id="chkCity" class="form-input" required aria-required="true" autocomplete="address-level2" placeholder="New York" />
+            <span class="field-error" id="chkCityError" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="chkAddress" class="form-label">Delivery Address *</label>
+          <input type="text" id="chkAddress" class="form-input" required aria-required="true" autocomplete="street-address" placeholder="123 Fifth Avenue, Apt 4B" />
+          <span class="field-error" id="chkAddressError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="checkout-summary" id="checkoutSummary" aria-label="Order summary">
+          <!-- Populated by JS -->
+        </div>
+        <button type="submit" class="btn btn-primary w-full" id="placeOrderBtn">Place Order</button>
+      </form>
+    </div>
+    <!-- Confirmation Screen -->
+    <div id="orderConfirm" hidden class="order-confirm" aria-live="polite" aria-label="Order confirmation">
+      <div class="confirm-icon" aria-hidden="true">✓</div>
+      <h3 class="confirm-title">Order Confirmed!</h3>
+      <p class="confirm-text">Thank you for your order. You'll receive a confirmation email shortly. Your LUMIÈRE pieces are on their way.</p>
+      <p class="confirm-ref" id="confirmRef"></p>
+      <button class="btn btn-primary" id="confirmClose">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
